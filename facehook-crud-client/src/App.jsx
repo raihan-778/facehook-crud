@@ -1,10 +1,21 @@
+import { Route, Routes } from "react-router-dom";
 import "./App.css";
+import { HomePage } from "./pages/HomePage";
+
+import { NotFoundPage } from "./pages/NotFoundPage";
+import { ProfilePage } from "./pages/ProfilePage";
+import { RegistrationPage } from "./pages/RegistrationPage";
+import LoginPage from "./pages/authPage/LoginPage";
 
 function App() {
   return (
-    <>
-      <h1>Vite + React</h1>
-    </>
+    <Routes>
+      <Route element={<HomePage />} path="/" exact />
+      <Route element={<LoginPage />} path="/login" />
+      <Route element={<RegistrationPage />} path="/Register" />
+      <Route element={<ProfilePage />} path="/profile" />
+      <Route element={<NotFoundPage />} path="*" />
+    </Routes>
   );
 }
 
