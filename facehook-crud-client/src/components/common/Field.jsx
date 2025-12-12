@@ -15,7 +15,7 @@ export const Field = ({ label, children, htmlFor, error }) => {
       {children}
       {error && (
         <div role="alert" className="text-red-600">
-          {error.message}
+          {error?.message}
         </div>
       )}
     </div>

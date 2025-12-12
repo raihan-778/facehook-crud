@@ -1,9 +1,7 @@
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
-import { Field } from "../common/Field";
-import { useContext } from "react";
-import { AuthContext } from "../../context/authContext";
 import { useAuth } from "../../hooks/useAuth";
+import { Field } from "../common/Field";
 
 export const LoginForm = () => {
   const { setAuth } = useAuth();
@@ -17,21 +15,22 @@ export const LoginForm = () => {
   } = useForm();
 
   const submitForm = (formData) => {
+    console.log(formData);
     const user = { ...formData };
     setAuth({ user });
-    console.log(formData);
-    navigate("/");
+
+    user ? navigate("/") : navigate("/register");
   };
 
   return (
     <form
       onSubmit={handleSubmit(submitForm)}
-      class="border-b border-[#3F3F3F] pb-10 lg:pb-[60px]"
+      className="border-b border-[#3F3F3F] pb-10 lg:pb-[60px]"
     >
-      <Field error={errors.email} label="Email">
+      <Field error={errors?.email} label="Email">
         <input
           {...register("email", {
-            required: "Email is required",
+            required: "EmailId is required",
             pattern: {
               value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
               message: "Invalid email address",
@@ -41,11 +40,11 @@ export const LoginForm = () => {
           id="email"
           name="email"
           className={`auth-input  ${
-            errors.email ? "border-red-500" : "border-gray-200"
+            errors?.email ? "border-red-500" : "border-gray-200"
           }`}
         />
       </Field>
-      <Field label="Password" error={errors.password}>
+      <Field label="Password" error={errors?.password}>
         <input
           {...register("password", {
             required: "Password is required",
@@ -57,9 +56,8 @@ export const LoginForm = () => {
           type="password"
           id="password"
           name="password"
-          error={errors}
           className={`auth-input  ${
-            errors.password ? "border-red-500" : "border-gray-200"
+            errors?.password ? "border-red-500" : "border-gray-200"
           }`}
         />
       </Field>
