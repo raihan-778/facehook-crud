@@ -1,3 +1,4 @@
+import axios from "axios";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
@@ -14,12 +15,36 @@ export const LoginForm = () => {
     formState: { errors },
   } = useForm();
 
-  const submitForm = (formData) => {
-    console.log(formData);
-    const user = { ...formData };
-    setAuth({ user });
+  const submitForm = async (formData) => {
+    try {
+      const response = await axios.post(
+        `${import.meta.env.VITE_SERVER_BASE_URL}/auth/login`,
+        formData
+      );
 
-    user ? navigate("/") : navigate("/register");
+      if (response.status === 200) {
+        const { user, token } = response.data;
+        if (token) {
+          const authToken = token.token;
+          const refreshToken = token.refreshToken;
+
+          console.log("login time auth Token");
+          setAuth(user, authToken, refreshToken);
+
+          navigate("/");
+        }
+      }
+
+      const user = { ...formData };
+      setAuth({ user });
+    } catch (error) {
+      setError("root.random", {
+        type: "random",
+        message: `User with email ${formData.email} not found`,
+      });
+      console.log(error);
+      navigate("/login");
+    }
   };
 
   return (
