@@ -5,7 +5,7 @@ import { useAuth } from "../../hooks/useAuth";
 import { Field } from "../common/Field";
 
 export const LoginForm = () => {
-  const { setAuth } = useAuth();
+  const { setAuth, auth } = useAuth();
   const navigate = useNavigate();
   const {
     register,
@@ -21,29 +21,24 @@ export const LoginForm = () => {
         `${import.meta.env.VITE_SERVER_BASE_URL}/auth/login`,
         formData
       );
+      console.log(response);
 
       if (response.status === 200) {
         const { user, token } = response.data;
         if (token) {
           const authToken = token.token;
           const refreshToken = token.refreshToken;
-
           console.log("login time auth Token");
-          setAuth(user, authToken, refreshToken);
-
+          setAuth({ user, authToken, refreshToken });
           navigate("/");
         }
       }
-
-      const user = { ...formData };
-      setAuth({ user });
     } catch (error) {
       setError("root.random", {
         type: "random",
         message: `User with email ${formData.email} not found`,
       });
       console.log(error);
-      navigate("/login");
     }
   };
 
@@ -86,6 +81,9 @@ export const LoginForm = () => {
           }`}
         />
       </Field>
+      <p className="text-red-600 font-semibold">
+        {errors?.root?.random?.message}
+      </p>
       <button
         className="auth-input bg-lwsGreen font-bold text-deepDark transition-all hover:opacity-90"
         type="submit"
