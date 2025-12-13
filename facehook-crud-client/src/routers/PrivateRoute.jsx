@@ -5,7 +5,9 @@ import { useAuth } from "../hooks/useAuth";
 export const PrivateRoute = () => {
   const { auth } = useAuth();
 
-  console.log(auth.user);
+  console.log("USer", auth);
+
+  console.log(auth.email);
   return (
     <>
       {auth.user ? (
