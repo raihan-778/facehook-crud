@@ -1,48 +1,56 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { actions } from "../actions";
+import { MyPost } from "../components/posts/MyPost";
+import { ProfileInfo } from "../components/profile/ProfileInfo";
 import { useAuth } from "../hooks/useAuth";
 import useAxios from "../hooks/useAxios";
+import { useProfile } from "../hooks/useProfile";
 
 export const ProfilePage = () => {
-  const [user, setUser] = useState({});
-
-  const [post, setPost] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const { state, dispatch } = useProfile();
 
   const { auth } = useAuth();
   const { api } = useAxios();
 
   useEffect(() => {
     const fetchProfile = async () => {
-      setLoading(true);
+      dispatch({ type: actions.profile.DATA_FETCHING });
+
       try {
         const response = await api.get(
           `${import.meta.env.VITE_SERVER_BASE_URL}/profile/${auth?.user?.id}`
         );
-        if (response.status === 200) {
+        if (response?.status === 200) {
           console.log("profile", response.data);
           // const { user, posts } = response.data;
-          setPost(response?.data?.posts);
-          setUser(response?.data?.user);
+          dispatch({ type: actions.profile.DATA_FETCHED, data: response.data });
         }
       } catch (error) {
         console.log(error);
-        setError(error);
-      } finally {
-        setLoading(false);
+        dispatch({
+          type: actions.profile.DATA_FETCH_ERROR,
+          error: error.message,
+        });
       }
     };
     fetchProfile();
   }, []);
 
-  if (loading) {
+  if (state?.loading) {
     return <div>Fatching profile data</div>;
   }
 
   return (
-    <div>
-      {user?.firstName}
-      <p>you have {post.length} posts</p>
-    </div>
+    <>
+      {" "}
+      <main className="mx-auto max-w-[1020px] py-8">
+        <div className="container">
+          <ProfileInfo />
+          <MyPost />
+
+          <p>you have {state?.posts.length} posts</p>
+        </div>
+      </main>
+    </>
   );
 };

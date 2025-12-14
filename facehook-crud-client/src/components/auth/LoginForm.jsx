@@ -11,7 +11,7 @@ export const LoginForm = () => {
     register,
     setError,
     handleSubmit,
-    control,
+
     formState: { errors },
   } = useForm();
 
