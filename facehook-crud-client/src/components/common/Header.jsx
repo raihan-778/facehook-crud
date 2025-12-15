@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import HomeIcon from "../../assets/icons/home.svg";
 import NotificationIcon from "../../assets/icons/notification.svg";
+import DefaultAvatar from "../../assets/images/avatars/avatar_1.png";
 import LogoIcon from "../../assets/images/logo.svg";
 import { useAuth } from "../../hooks/useAuth";
 import { useProfile } from "../../hooks/useProfile";
@@ -33,16 +34,20 @@ const Header = () => {
 
           <Logout />
 
-          <button className="flex-center ml-8! gap-3">
+          <Link to="/me" className="flex-center ml-8! gap-3">
             <span className="text-lg font-medium lg:text-xl">
               {user.firstName} {""} {user.lastName}
             </span>
             <img
               className="max-h-8 max-w-8 rounded-full lg:h-[44px] object-cover lg:w-[44px]"
-              src={`${import.meta.env.VITE_SERVER_BASE_URL}/${user?.avatar}`}
+              src={
+                user?.avatar
+                  ? `${import.meta.env.VITE_SERVER_BASE_URL}/${user?.avatar}`
+                  : DefaultAvatar
+              }
               alt=""
             />
-          </button>
+          </Link>
         </div>
       </div>
     </nav>

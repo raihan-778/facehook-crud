@@ -1,17 +1,48 @@
 import { useState } from "react";
+import { actions } from "../../actions";
 import ThreeDotIcon from "../../assets/icons/3dots.svg";
 import DeleteIcon from "../../assets/icons/delete.svg";
 import EditIcon from "../../assets/icons/edit.svg";
 import TimeIcon from "../../assets/icons/time.svg";
+import { useAuth } from "../../hooks/useAuth";
 import { useAvatar } from "../../hooks/useAvatar";
+import useAxios from "../../hooks/useAxios";
+import usePost from "../../hooks/usePost";
 import { getDateDifferenceFromNow } from "../../utils";
 
 export const PostHeader = ({ post }) => {
   const { avatarURL } = useAvatar(post);
+  const { auth } = useAuth();
   const [isShow, setIsShow] = useState(false);
+  const { state, dispatch } = usePost();
+  const { api } = useAxios();
+  const isMe = post?.author?.id == auth?.user?.id;
 
   const handleToggle = () => {
     setIsShow(!isShow);
+  };
+
+  const handleDeletePost = async (event) => {
+    dispatch({ type: actions.post.DATA_FETCHING });
+
+    try {
+      const response = await api.delete(
+        `${import.meta.env.VITE_SERVER_BASE_URL}/posts/${post.id}`
+      );
+
+      if (response.status === 200) {
+        dispatch({
+          type: actions.post.POST_DELETED,
+          data: post.id,
+        });
+      }
+    } catch (error) {
+      console.error(error);
+      dispatch({
+        type: actions.post.DATA_FETCH_ERROR,
+        error: error.message,
+      });
+    }
   };
 
   return (
@@ -19,7 +50,7 @@ export const PostHeader = ({ post }) => {
       {/*-- author info -*/}
       <div className="flex items-center gap-3">
         <img
-          className="max-w-10 max-h-10 rounded-full lg:max-h-[58px] lg:max-w-[58px]"
+          className="w-10 h-10 rounded-full lg:max-h-[58px] lg:max-w-[58px]"
           src={avatarURL}
           alt="avatar"
         />
@@ -37,13 +68,15 @@ export const PostHeader = ({ post }) => {
 
       {/*-- action dot -*/}
       <div className="relative">
-        <button>
-          <img
-            onClick={handleToggle}
-            src={ThreeDotIcon}
-            alt="3dots of Action"
-          />
-        </button>
+        {isMe && (
+          <button>
+            <img
+              onClick={handleToggle}
+              src={ThreeDotIcon}
+              alt="3dots of Action"
+            />
+          </button>
+        )}
 
         {/*-- Action Menus Popup -*/}
         {isShow ? (
@@ -52,7 +85,10 @@ export const PostHeader = ({ post }) => {
               <img src={EditIcon} alt="Edit" />
               Edit
             </button>
-            <button className="action-menu-item hover:text-red-500">
+            <button
+              onClick={handleDeletePost}
+              className="action-menu-item hover:text-red-500"
+            >
               <img src={DeleteIcon} alt="Delete" />
               Delete
             </button>

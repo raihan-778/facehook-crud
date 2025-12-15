@@ -60,6 +60,16 @@
             "name": "Saad Hasan",
             "avatar": "uploads/avatar/avatar-1708789609571-36760872.jpeg"
           }
+        },
+        {
+          "id": "f677d7bb-2b72-44d0-82f3-8cd57cc4ff6d",
+          "comment": "First Comment",
+          "createdAt": "2025-12-15T05:31:00.698Z",
+          "author": {
+            "id": "f44db044-90ba-4846-9a7b-7f336df08935",
+            "name": "Raihan Uddin",
+            "avatar": "uploads/avatar/avatar-1765771989737-575306179.jpg"
+          }
         }
       ],
       "likes": [
@@ -110,7 +120,8 @@
         }
       ],
       "likes": [
-        "6fd3ed42-2275-4d5f-a436-e5a3bf586c56"
+        "6fd3ed42-2275-4d5f-a436-e5a3bf586c56",
+        "f44db044-90ba-4846-9a7b-7f336df08935"
       ],
       "createAt": "2024-02-24T12:18:21.686Z"
     },
@@ -184,12 +195,93 @@
             "name": "Saad Hasan",
             "avatar": "uploads/avatar/avatar-1708789609571-36760872.jpeg"
           }
+        },
+        {
+          "id": "7d7b7398-e5c9-43c8-baca-8c4443819825",
+          "comment": "Is this ok ",
+          "createdAt": "2025-12-15T04:50:47.266Z",
+          "author": {
+            "id": "f44db044-90ba-4846-9a7b-7f336df08935",
+            "name": "Raihan Uddin",
+            "avatar": "uploads/avatar/avatar-1765771989737-575306179.jpg"
+          }
+        },
+        {
+          "id": "31719a59-3da6-4cb9-9d8e-92838a739d9f",
+          "comment": "Is this ok ",
+          "createdAt": "2025-12-15T04:50:52.587Z",
+          "author": {
+            "id": "f44db044-90ba-4846-9a7b-7f336df08935",
+            "name": "Raihan Uddin",
+            "avatar": "uploads/avatar/avatar-1765771989737-575306179.jpg"
+          }
+        },
+        {
+          "id": "8ea27746-cb97-4261-a281-34822ad227f0",
+          "comment": "Is this ok ",
+          "createdAt": "2025-12-15T04:52:02.274Z",
+          "author": {
+            "id": "f44db044-90ba-4846-9a7b-7f336df08935",
+            "name": "Raihan Uddin",
+            "avatar": "uploads/avatar/avatar-1765771989737-575306179.jpg"
+          }
+        },
+        {
+          "id": "80a8cd79-8a90-4511-b284-1a1fbf8b9eaa",
+          "comment": "Is this ok ",
+          "createdAt": "2025-12-15T04:52:34.170Z",
+          "author": {
+            "id": "f44db044-90ba-4846-9a7b-7f336df08935",
+            "name": "Raihan Uddin",
+            "avatar": "uploads/avatar/avatar-1765771989737-575306179.jpg"
+          }
+        },
+        {
+          "id": "86930d66-862b-48a0-9e16-475652e3462e",
+          "comment": "Is this ok ",
+          "createdAt": "2025-12-15T04:55:20.365Z",
+          "author": {
+            "id": "f44db044-90ba-4846-9a7b-7f336df08935",
+            "name": "Raihan Uddin",
+            "avatar": "uploads/avatar/avatar-1765771989737-575306179.jpg"
+          }
+        },
+        {
+          "id": "73d97654-370d-4ddd-a9c7-adddfc89cd27",
+          "comment": "Is this ok ",
+          "createdAt": "2025-12-15T04:58:01.712Z",
+          "author": {
+            "id": "f44db044-90ba-4846-9a7b-7f336df08935",
+            "name": "Raihan Uddin",
+            "avatar": "uploads/avatar/avatar-1765771989737-575306179.jpg"
+          }
+        },
+        {
+          "id": "f5a16775-b956-4425-b849-6523efab373d",
+          "comment": "Is this ok ",
+          "createdAt": "2025-12-15T04:59:26.257Z",
+          "author": {
+            "id": "f44db044-90ba-4846-9a7b-7f336df08935",
+            "name": "Raihan Uddin",
+            "avatar": "uploads/avatar/avatar-1765771989737-575306179.jpg"
+          }
+        },
+        {
+          "id": "1cf671e1-ae77-4105-bf53-d0040728db98",
+          "comment": "WHy the comment is not seen instantly",
+          "createdAt": "2025-12-15T05:25:01.429Z",
+          "author": {
+            "id": "f44db044-90ba-4846-9a7b-7f336df08935",
+            "name": "Raihan Uddin",
+            "avatar": "uploads/avatar/avatar-1765771989737-575306179.jpg"
+          }
         }
       ],
       "likes": [
         "ea168626-058e-49dd-b23c-3000e7bd0172",
         "8fc0f0d6-396a-4ef4-922b-27ef5b4e8526",
-        "1aeef0f0-77ba-456b-8b5b-d4145a9b5410"
+        "1aeef0f0-77ba-456b-8b5b-d4145a9b5410",
+        "f44db044-90ba-4846-9a7b-7f336df08935"
       ],
       "createAt": "2024-02-09T12:19:50.876Z"
     },
@@ -337,20 +429,6 @@
       "createAt": "2024-02-25T06:36:33.889Z"
     },
     {
-      "id": "e8ef4c92-32b5-450a-a53a-8caef4032cb1",
-      "content": "cvbcvcv",
-      "image": null,
-      "postType": "text",
-      "author": {
-        "id": "6fd3ed42-2275-4d5f-a436-e5a3bf586c56",
-        "name": "Saad Hasan",
-        "avatar": "uploads/avatar/avatar-1708789609571-36760872.jpeg"
-      },
-      "comments": [],
-      "likes": [],
-      "createAt": "2024-02-25T06:49:49.663Z"
-    },
-    {
       "id": "c43c2a81-224c-456b-97c0-e46df3eb4f6d",
       "content": "test",
       "image": null,
@@ -460,6 +538,20 @@
       "comments": [],
       "likes": [],
       "createAt": "2024-02-25T07:16:53.349Z"
+    },
+    {
+      "id": "70a70c69-a226-4ce7-be8a-beda6b6d92fc",
+      "content": "Hello the amazing community people!",
+      "image": null,
+      "postType": "text",
+      "author": {
+        "id": "f44db044-90ba-4846-9a7b-7f336df08935",
+        "name": "Raihan Uddin",
+        "avatar": "uploads/avatar/avatar-1765771989737-575306179.jpg"
+      },
+      "comments": [],
+      "likes": [],
+      "createAt": "2025-12-15T13:29:31.365Z"
     }
   ],
   "comments": [],
@@ -514,6 +606,15 @@
       "avatar": "uploads/avatar/avatar-1708802845791-219561000.png",
       "email": "rambo@email.com",
       "bio": "I am Rambo!!!"
+    },
+    {
+      "id": "f44db044-90ba-4846-9a7b-7f336df08935",
+      "password": "$2b$08$vgWydrnkjheODfQyhbzIcOhMc.VSReLdhSjKnueJtdtZGzZR6n142",
+      "firstName": "Raihan",
+      "lastName": "Uddin",
+      "avatar": "uploads/avatar/avatar-1765771989737-575306179.jpg",
+      "email": "green@gmail.com",
+      "bio": "I am in. Hello everyone."
     }
   ]
 }
